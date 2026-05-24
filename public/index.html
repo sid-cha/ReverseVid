@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Video Conference MVP</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel auth-panel" id="authView">
+        <div>
+          <p class="eyebrow">Video Conference MVP</p>
+          <h1>Secure rooms for focused calls</h1>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Account actions">
+          <button class="tab active" id="loginTab" type="button">Login</button>
+          <button class="tab" id="signupTab" type="button">Sign up</button>
+          <button class="tab" id="resetTab" type="button">Reset</button>
+        </div>
+
+        <form class="form" id="loginForm">
+          <label>Email <input name="email" type="email" autocomplete="email" required /></label>
+          <label>Password <input name="password" type="password" autocomplete="current-password" required /></label>
+          <button class="primary" type="submit">Login</button>
+        </form>
+
+        <form class="form hidden" id="signupForm">
+          <label>Name <input name="name" autocomplete="name" required /></label>
+          <label>Email <input name="email" type="email" autocomplete="email" required /></label>
+          <label>Password <input name="password" type="password" autocomplete="new-password" minlength="8" required /></label>
+          <button class="primary" type="submit">Create account</button>
+        </form>
+
+        <form class="form hidden" id="forgotForm">
+          <label>Email <input name="email" type="email" autocomplete="email" required /></label>
+          <button class="primary" type="submit">Generate reset link</button>
+        </form>
+
+        <form class="form hidden" id="resetForm">
+          <label>Reset token <input name="token" autocomplete="one-time-code" required /></label>
+          <label>New password <input name="password" type="password" autocomplete="new-password" minlength="8" required /></label>
+          <button class="primary" type="submit">Update password</button>
+        </form>
+      </section>
+
+      <section class="app hidden" id="appView">
+        <aside class="sidebar">
+          <div>
+            <p class="eyebrow">Account</p>
+            <h2 id="userName">Profile</h2>
+            <p class="muted" id="userEmail"></p>
+          </div>
+
+          <form class="form compact" id="profileForm">
+            <label>Name <input name="name" required /></label>
+            <label>Title <input name="title" placeholder="Host, Engineering, Support" maxlength="80" /></label>
+            <button class="secondary" type="submit">Save profile</button>
+          </form>
+
+          <form class="form compact" id="createMeetingForm">
+            <p class="section-title">Create meeting</p>
+            <label>Name <input name="name" placeholder="Daily standup" required /></label>
+            <label>Password <input name="password" type="password" minlength="6" required /></label>
+            <button class="primary" type="submit">Create room</button>
+          </form>
+
+          <form class="form compact" id="joinMeetingForm">
+            <p class="section-title">Join meeting</p>
+            <label>Room ID <input name="roomId" autocomplete="off" required /></label>
+            <label>Password <input name="password" type="password" required /></label>
+            <button class="primary" type="submit">Join call</button>
+          </form>
+
+          <div class="meetings" id="meetingList"></div>
+          <button class="text-button" id="logoutButton" type="button">Logout</button>
+        </aside>
+
+        <section class="call">
+          <header class="call-header">
+            <div>
+              <p class="eyebrow">Meeting</p>
+              <h2 id="meetingTitle">Not connected</h2>
+              <p class="muted" id="connectionStatus">Create or join a room to start.</p>
+            </div>
+            <div class="network-pill" id="networkPill">Idle</div>
+          </header>
+
+          <div class="video-stage">
+            <div class="video-card local">
+              <video id="localVideo" autoplay muted playsinline></video>
+              <span>Me</span>
+            </div>
+            <div class="remote-grid" id="remoteGrid"></div>
+          </div>
+
+          <div class="toolbar">
+            <button class="icon-button active" id="cameraButton" type="button" title="Camera">Cam</button>
+            <button class="icon-button active" id="micButton" type="button" title="Microphone">Mic</button>
+            <label class="select-wrap">Speaker <select id="speakerSelect"></select></label>
+            <label class="select-wrap">Camera <select id="cameraSelect"></select></label>
+            <label class="select-wrap">Microphone <select id="micSelect"></select></label>
+            <button class="danger" id="leaveButton" type="button">Leave</button>
+          </div>
+
+          <div class="status-grid">
+            <div>
+              <p class="section-title">Participants</p>
+              <div id="participantList" class="participant-list"></div>
+            </div>
+            <div>
+              <p class="section-title">Quality</p>
+              <p class="muted" id="qualityText">No active peer connection yet.</p>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

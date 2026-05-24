@@ -1,0 +1,21 @@
+{
+  "name": "video-conference-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dependency-light video conference MVP with accounts, WebRTC, meeting passwords, and signaling.",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "smoke": "node scripts/smoke-test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "webrtc",
+    "video-conference",
+    "mvp"
+  ],
+  "license": "UNLICENSED"
+}

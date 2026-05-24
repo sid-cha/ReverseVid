@@ -1,0 +1,7 @@
+data/*.json
+!data/.gitkeep
+*.log
+mvp-home.png
+node_modules/
+.env
+.DS_Store
